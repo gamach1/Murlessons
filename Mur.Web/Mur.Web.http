@@ -1,0 +1,6 @@
+@Mur.Web_HostAddress = http://localhost:5289
+
+GET {{Mur.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

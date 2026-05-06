@@ -1,0 +1,5 @@
+C:\Users\33605\source\repos\Murlessons\Mur.API\obj\Debug\net8.0\Mur.API.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\33605\source\repos\Murlessons\Mur.API\obj\Debug\net8.0\Mur.API.AssemblyInfoInputs.cache
+C:\Users\33605\source\repos\Murlessons\Mur.API\obj\Debug\net8.0\Mur.API.AssemblyInfo.cs
+C:\Users\33605\source\repos\Murlessons\Mur.API\obj\Debug\net8.0\Mur.API.csproj.CoreCompileInputs.cache
+C:\Users\33605\source\repos\Murlessons\Mur.API\obj\Debug\net8.0\Mur.API.MvcApplicationPartsAssemblyInfo.cache

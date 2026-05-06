@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "Вход в MurLessons";
+}
+
+<style>
+    .auth-container {
+        max-width: 400px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .auth-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1E293B;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .auth-title span {
+        color: #2563EB;
+    }
+    .input-group {
+        margin-bottom: 20px;
+    }
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #475569;
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .input-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+    .btn-auth {
+        width: 100%;
+        padding: 12px;
+        background: #2563EB;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 15px;
+    }
+    .btn-toggle {
+        width: 100%;
+        padding: 10px;
+        background: transparent;
+        color: #2563EB;
+        border: 1px solid #2563EB;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .error {
+        background: #FEE2E2;
+        color: #DC2626;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        text-align: center;
+    }
+    .separator {
+        text-align: center;
+        margin: 20px 0;
+        color: #94A3B8;
+        font-size: 12px;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-title">
+        <span>mur</span>lessons
+    </div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+    {
+            <div class="error">@ViewBag.Error</div>
+    }
+
+    <div id="loginForm">
+        <form method="post" asp-action="Login">
+            <div class="input-group">
+                <label>Логин</label>
+                <input type="text" name="login" required />
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" name="password" required />
+            </div>
+            <button type="submit" class="btn-auth">Войти</button>
+        </form>
+        <div class="separator">— или —</div>
+        <button type="button" class="btn-toggle" onclick="showRegister()">Создать аккаунт</button>
+    </div>
+
+    <div id="registerForm" style="display:none;">
+        <form method="post" asp-action="Register">
+            <div class="input-group">
+                <label>Логин</label>
+                <input type="text" name="login" required />
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" name="password" required />
+            </div>
+            <div class="input-group">
+                <label>Подтвердите пароль</label>
+                <input type="password" name="confirmPassword" required />
+            </div>
+            <button type="submit" class="btn-auth">Зарегистрироваться</button>
+        </form>
+        <div class="separator">— или —</div>
+        <button type="button" class="btn-toggle" onclick="showLogin()">Уже есть аккаунт? Войти</button>
+    </div>
+</div>
+
+<script>
+    function showRegister() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+    }
+    function showLogin() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+    }
+</script>

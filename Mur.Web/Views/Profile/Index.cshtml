@@ -1,0 +1,139 @@
+﻿@{
+    ViewBag.Title = "Мой профиль";
+}
+
+<style>
+    .stats-card {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2563EB;
+    }
+    .course-item {
+        border-bottom: 1px solid #E2E8F0;
+        padding: 1rem 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .course-title {
+        font-weight: 500;
+        color: #1E293B;
+    }
+    .watched-badge {
+        color: #10B981;
+        font-weight: 500;
+    }
+    .welcome-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #2563EB;
+    }
+    .btn-outline {
+        background: white;
+        border: 1px solid #2563EB;
+        color: #2563EB;
+        padding: 5px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    .btn-outline:hover {
+        background: #EFF6FF;
+    }
+</style>
+
+<div class="stats-card">
+    <div class="welcome-header">
+        <h2>Привет, @ViewBag.UserLogin!</h2>
+        <p style="color: #64748B;">Твоя статистика обучения</p>
+    </div>
+
+    <div class="card">
+        <h3>Статистика обучения</h3>
+        <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+            <div>
+                <div class="stat-number" id="watchedCount">0</div>
+                <div style="color: #64748B;">Пройдено</div>
+            </div>
+            <div>
+                <div class="stat-number" id="totalCount">0</div>
+                <div style="color: #64748B;">Всего курсов</div>
+            </div>
+            <div>
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div style="color: #64748B;">Прогресс</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Мои курсы</h3>
+        <div id="myCoursesList">
+            <p style="color: #94A3B8;">Загрузка...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function loadProfile() {
+        try {
+            const response = await fetch('/Profile/GetCourses');
+            const courses = await response.json();
+
+            const total = courses.length;
+            const watched = courses.filter(c => c.isWatched).length;
+            const percent = total > 0 ? Math.round((watched / total) * 100) : 0;
+
+            document.getElementById('watchedCount').innerText = watched;
+            document.getElementById('totalCount').innerText = total;
+            document.getElementById('progressPercent').innerText = percent;
+
+            if (courses.length === 0) {
+                document.getElementById('myCoursesList').innerHTML = '<p style="color: #94A3B8;">Вы ещё не записаны ни на один курс. Перейдите на вкладку "Курсы" чтобы начать!</p>';
+                return;
+            }
+
+            let html = '';
+            for (const uc of courses) {
+                const status = uc.isWatched 
+                    ? '<span class="watched-badge">Пройден</span>' 
+                    : '<span style="color: #F59E0B;">В процессе</span>';
+
+                html += `
+                    <div class="course-item">
+                        <div>
+                            <div class="course-title">${uc.course.title}</div>
+                            <div style="font-size: 13px; color: #64748B;">${uc.course.descr || ''}</div>
+                        </div>
+                        <div>
+                            ${status}
+                            ${!uc.isWatched ? `<button class="btn-outline" onclick="markWatched(${uc.id})">Отметить просмотр</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('myCoursesList').innerHTML = html;
+        } catch (error) {
+            document.getElementById('myCoursesList').innerHTML = '<p style="color: #DC2626;">Ошибка загрузки данных</p>';
+        }
+    }
+
+    async function markWatched(userCourseId) {
+        const response = await fetch('/Profile/MarkWatched', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(userCourseId)
+        });
+        if (response.ok) {
+            loadProfile();
+        } else {
+            alert('Ошибка при отметке просмотра');
+        }
+    }
+
+    loadProfile();
+</script>

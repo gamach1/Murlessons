@@ -1,0 +1,29 @@
+﻿@using Mur.Web.Controllers
+@model List<CourseDto>
+
+<h2 style="margin-bottom:1rem;">Все курсы</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1rem;">
+    @foreach (var c in Model)
+    {
+            <div class="card">
+                <h3>@c.Title</h3>
+                <p style="color:#475569;">@c.Descr</p>
+                <button class="btn" onclick="enroll(@c.Id)">Записаться на курс</button>
+            </div>
+    }
+</div>
+
+<script>
+    async function enroll(courseId) {
+        const response = await fetch('/Home/Enroll', { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify({ courseId: courseId }) 
+        });
+        if (response.ok) {
+            alert('Записались! Статистика обновится');
+        } else {
+            alert('Вы уже записаны на этот курс');
+        }
+    }
+</script>

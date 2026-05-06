@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MurLessons</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; font-family: 'Segoe UI', system-ui; }
+        body { background:#F5F7FA; }
+        .navbar { background: white; border-bottom: 1px solid #E2E8F0; padding: 1rem 2rem; display: flex; gap: 2rem; align-items: center; justify-content: space-between; }
+        .nav-left { display: flex; gap: 2rem; align-items: center; }
+        .nav-right { display: flex; gap: 1rem; align-items: center; }
+        .navbar a { text-decoration: none; color: #1E293B; font-weight: 500; }
+        .navbar a:hover { color: #2563EB; }
+        .brand { font-weight: 700; font-size: 1.5rem; color: #2563EB; }
+        .user-name { color: #475569; font-size: 14px; }
+        .logout-btn { background: none; border: 1px solid #E2E8F0; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; text-decoration: none !important; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .btn { background: #2563EB; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .btn:hover { background: #1D4ED8; }
+        .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <span class="brand">murlessons</span>
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                    <a href="/Home/Index">Курсы</a>
+                    <a href="/Profile/Index">Профиль</a>
+            }
+        </div>
+        <div class="nav-right">
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                    <span class="user-name">@Context.Session.GetString("UserLogin")</span>
+                    <a href="/Auth/Logout" class="logout-btn">Выйти</a>
+            }
+            else
+            {
+                    <a href="/Auth/Login">Вход</a>
+            }
+        </div>
+    </div>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>
